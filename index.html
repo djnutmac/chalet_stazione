@@ -507,7 +507,7 @@ svg{width:min(44vw,94vh);height:min(44vw,94vh);width:min(44vw,94dvh);height:min(
       /* l'orologio resta dov'e' (calcolato con l'altezza del box meteo); il box menu cresce verso l'alto fino a quasi toccare il bordo basso del quadrante */
      var base=board.getBoundingClientRect().bottom-ws.getBoundingClientRect().top;
       rc.style.setProperty('--m0',base+'px');
-      h=Math.round(base);
+      h=Math.round(base)+40;
       menu.style.height=h+'px';
     }
     var tf=fsp?parseFloat(getComputedStyle(fsp).fontSize):0; /* titolo grande come il testo delle righe dei bus */
