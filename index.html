@@ -40,6 +40,7 @@ h1 small{font-size:inherit;font-weight:800;transition:opacity .4s}
 .row.bus.soon{animation:soonbus 1.6s ease-in-out infinite}
 .row.soon{animation:soon 1.6s ease-in-out infinite}
 html.lite *{box-shadow:none!important}html.lite svg{filter:none!important}html.lite .row.soon{animation-timing-function:steps(1,end)}html.lite #hd>*,html.lite h1 small,html.lite #st{transition:none!important}html.lite #hd.fade>*,html.lite h1 small.fade,html.lite #st.fade{opacity:1!important}
+html[data-tema=donna]{--bg:#0284c7;--red:#0369a1;--ring:#0369a1;--line:#bae6fd}
 html[data-tema=halloween]{--bg:#1c1124;--red:#c2410c;--ring:#f97316}
 html[data-tema=natale]{--bg:#0f3d2a;--red:#b0122a;--ring:#b0122a}
 html[data-tema=pasqua]{--bg:#e6f4d7;--red:#7e3fa8;--ring:#7e3fa8;--line:#d8e8c4}
@@ -48,8 +49,9 @@ html[data-tema=svizzera]{--bg:#d52b1e;--red:#d52b1e}
 #bg{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}
 .sp{position:absolute;left:0;top:0;width:calc(var(--w)*1vw);height:calc(var(--h)*1vw);will-change:transform;animation:mv var(--dur) linear var(--dl) infinite}
 .sp.k-pass{animation-name:mvp}
-.sp>svg{display:block;width:100%;height:100%;filter:none;animation:sway var(--sd) ease-in-out infinite alternate}
-.sp.k-cross>svg,.sp.k-pass>svg{animation-name:bob}
+.sp>svg,.sp>img{display:block;width:100%;height:100%;filter:none;animation:sway var(--sd) ease-in-out infinite alternate}
+.sp>img{height:auto}
+.sp.k-cross>svg,.sp.k-pass>svg,.sp.k-cross>img,.sp.k-pass>img{animation-name:bob}
 .sp .wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .5s ease-in-out infinite alternate}
 @keyframes mv{0%{transform:translate(var(--x0),var(--y0))}50%{transform:translate(var(--xm),var(--ym))}100%{transform:translate(var(--x1),var(--y1))}}
 @keyframes mvp{0%{transform:translate(var(--x0),var(--y0))}32%{transform:translate(var(--xm),var(--ym))}65%,100%{transform:translate(var(--x1),var(--y1))}}
@@ -57,7 +59,7 @@ html[data-tema=svizzera]{--bg:#d52b1e;--red:#d52b1e}
 @keyframes bob{from{transform:translateY(calc(var(--ay)*-1vh)) rotate(calc(var(--rot)*-.5deg))}to{transform:translateY(calc(var(--ay)*1vh)) rotate(calc(var(--rot)*.5deg))}}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
 html.lite .sp{animation-timing-function:steps(var(--st),end)}
-html.lite .sp>svg,html.lite .sp .wing{animation:none}
+html.lite .sp>svg,html.lite .sp>img,html.lite .sp .wing{animation:none}
 #moon{position:absolute;left:calc(var(--ml,0px)*-1);top:0;z-index:2;display:flex;align-items:flex-start;gap:.8vh;color:var(--bgtxt,#1b1b1b);pointer-events:none}
 #moon svg{width:var(--m,11vh);height:var(--m,11vh);flex:none;filter:none;display:block}
 #mnt{font-size:calc(var(--m,11vh)*.15*var(--ts,1));line-height:1.15;font-weight:800;text-transform:uppercase;letter-spacing:.03em;max-width:calc(var(--m,11vh)*1.15);padding-top:calc(var(--m,11vh)*.04)}
@@ -65,7 +67,7 @@ html.lite .sp>svg,html.lite .sp .wing{animation:none}
 #mnl.fade{opacity:0}
 #mnp{font-size:calc(var(--m,11vh)*.27*var(--ts,1));font-weight:800;letter-spacing:0;margin-top:calc(var(--m,11vh)*.03)}
 html.lite #mnl{transition:none!important}html.lite #mnl.fade{opacity:1!important}
-html[data-tema=halloween],html[data-tema=natale],html[data-tema=svizzera]{--bgtxt:#fff}
+html[data-tema=halloween],html[data-tema=natale],html[data-tema=svizzera],html[data-tema=donna]{--bgtxt:#fff}
 #cimg,#pa,#pb,#phr{transition:opacity .9s ease}
 html.lite #cimg,html.lite #pa,html.lite #pb,html.lite #phr{transition:none}
 @media (prefers-reduced-motion:reduce){.row.soon{animation:none;background-color:#80e39a}.row.bus.soon{animation:none;background-color:#34c768}}
@@ -395,6 +397,7 @@ svg{width:min(44vw,94vh);height:min(44vw,94vh);width:min(44vw,94dvh);height:min(
   var egg3=V(40,40)+'<path d="M20 3C12 3 6 16 6 25a14 14 0 0028 0C34 16 28 3 20 3z" fill="#7dd3fc"/><path d="M6 24l5-5 5 5 4-5 5 5 5-5 4 5v3H6z" fill="#fff" opacity=".85"/><circle cx="20" cy="12" r="2" fill="#f472b6"/></svg>';
   var dove=V(120,70)+'<path d="M16 42L1 52l21-3z" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="50" cy="42" rx="33" ry="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="82" cy="32" r="10.5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M91 31l8 2-8 3z" fill="#f59e0b"/><circle cx="85" cy="30" r="1.7" fill="#1b1b1b"/><path class="wing" d="M42 40C36 18 52 5 78 2C68 13 66 27 64 42z" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/><path d="M97 34q10 5 19-2" stroke="#4d7c0f" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="104" cy="30" rx="5" ry="2.4" transform="rotate(-35 104 30)" fill="#65a30d"/><ellipse cx="108" cy="37" rx="5" ry="2.4" transform="rotate(30 108 37)" fill="#4d7c0f"/><ellipse cx="113" cy="29" rx="5" ry="2.4" transform="rotate(-30 113 29)" fill="#65a30d"/></svg>';
   var flag=V(40,40)+'<rect x="3" y="3" width="34" height="34" fill="#d52b1e" stroke="#fff" stroke-width="1.5"/><path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z" fill="#fff"/></svg>';
+  var img=function(src){return '<img src="'+src+'" alt="">'};
 
   /* k: fall (cade), rise (sale), cross (attraversa), pass (passa ogni tanto); w = larghezza in vw, ar = altezza/larghezza, d = durata in s, y = fascia verticale in vh */
   var T={
@@ -402,9 +405,14 @@ svg{width:min(44vw,94vh);height:min(44vw,94vh);width:min(44vw,94dvh);height:min(
     halloween:[{s:pump,n:5,k:'cross',w:[8,11.5],ar:1,d:[36,60]},{s:ghost,n:5,k:'cross',w:[7.5,11],ar:1,d:[36,60]}],
     natale:[{s:flake,n:20,k:'fall',w:[2.6,6],ar:1,d:[12,24]},{s:sleigh,n:1,k:'pass',w:[26,26],ar:110/290,d:[54,54],once:1}],
     pasqua:[{s:egg1,n:3,k:'fall',w:[6.5,10],ar:1,d:[16,28]},{s:egg2,n:3,k:'fall',w:[6.5,10],ar:1,d:[16,28]},{s:egg3,n:3,k:'fall',w:[6.5,10],ar:1,d:[16,28]},{s:dove,n:1,k:'pass',w:[17,17],ar:70/120,d:[48,48],once:1}],
-    svizzera:[{s:flag,n:11,k:'rise',w:[6,11],ar:1,d:[16,30]}]
+    svizzera:[{s:flag,n:11,k:'rise',w:[6,11],ar:1,d:[16,30]}],
+    donna:[
+      {s:img('donna1.png'),n:2,k:'cross',w:[8.5,12],ar:1,d:[34,56]},
+      {s:img('donna2.png'),n:2,k:'cross',w:[8.5,12],ar:1,d:[34,56]},
+      {s:img('donna3.png'),n:2,k:'cross',w:[8.5,12],ar:1,d:[34,56]},
+      {s:img('donna4.png'),n:2,k:'cross',w:[8.5,12],ar:1,d:[34,56]}
+    ]
   };
-
   var root=document.documentElement,bg=document.getElementById('bg'),cur=null,Q=location.search;
   var noAnim=/[?&]anim=0/.test(Q)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   var rnd=function(a,b){return a+Math.random()*(b-a)};
